@@ -7,6 +7,7 @@ const cacheService = require('../services/cache/cacheService');
 const uploadService = require('../services/file/uploadService');
 const pricePredictionService = require('../services/intelligence/pricePredictionService');
 const recommendationService = require('../services/intelligence/recommendationService');
+const { Op } = require('sequelize');
 
 class ProductController {
     /**
@@ -41,7 +42,7 @@ class ProductController {
             }
 
             if (search) {
-                where.name = { [sequelize.Op.iLike]: `%${search}%` };
+                where.name = { [Op.iLike]: `%${search}%` };
             }
 
             if (featured === 'true') {
@@ -51,19 +52,19 @@ class ProductController {
             // Price range filter (via associated listings)
             const listingWhere = { status: 'active' };
             if (minPrice) {
-                listingWhere.price = { [sequelize.Op.gte]: minPrice };
+                listingWhere.price = { [Op.gte]: minPrice };
             }
             if (maxPrice) {
                 listingWhere.price = {
                     ...listingWhere.price,
-                    [sequelize.Op.lte]: maxPrice
+                    [Op.lte]: maxPrice
                 };
             }
             if (condition) {
                 listingWhere.condition = condition;
             }
             if (inStock === 'true') {
-                listingWhere.available_quantity = { [sequelize.Op.gt]: 0 };
+                listingWhere.available_quantity = { [Op.gt]: 0 };
             }
 
             // Build query
@@ -141,7 +142,7 @@ class ProductController {
                     {
                         model: Listing,
                         as: 'listings',
-                        where: { status: 'active', available_quantity: { [sequelize.Op.gt]: 0 } },
+                        where: { status: 'active', available_quantity: { [Op.gt]: 0 } },
                         required: false,
                         limit: 10,
                         include: ['seller'],
@@ -207,7 +208,7 @@ class ProductController {
                     {
                         model: Listing,
                         as: 'listings',
-                        where: { status: 'active', available_quantity: { [sequelize.Op.gt]: 0 } },
+                        where: { status: 'active', available_quantity: { [Op.gt]: 0 } },
                         required: false,
                         limit: 10,
                         include: ['seller'],
@@ -400,7 +401,7 @@ class ProductController {
             const history = await PriceHistory.findAll({
                 where: {
                     product_id: id,
-                    created_at: { [sequelize.Op.gt]: new Date(Date.now() - days * 24 * 60 * 60 * 1000) },
+                    created_at: { [Op.gt]: new Date(Date.now() - days * 24 * 60 * 60 * 1000) },
                 },
                 order: [['created_at', 'ASC']],
             });
@@ -458,7 +459,7 @@ class ProductController {
             const where = {
                 is_active: true,
                 is_deleted: false,
-                name: { [sequelize.Op.iLike]: `%${q}%` },
+                name: { [Op.iLike]: `%${q}%` },
             };
 
             if (categoryId) {
