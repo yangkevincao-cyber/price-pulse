@@ -168,7 +168,7 @@ module.exports = {
             },
         ];
 
-        await queryInterface.bulkInsert('external_prices', externalPrices);
+        await queryInterface.bulkInsert('external_prices', externalPrices, { ignoreDuplicates: true });
     },
 
     down: async (queryInterface) => {

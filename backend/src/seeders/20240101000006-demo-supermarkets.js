@@ -102,7 +102,7 @@ module.exports = {
             },
         ];
 
-        await queryInterface.bulkInsert('external_sources', supermarkets);
+        await queryInterface.bulkInsert('external_sources', supermarkets, { ignoreDuplicates: true });
     },
 
     down: async (queryInterface) => {

@@ -84,7 +84,7 @@ module.exports = {
             },
         ];
 
-        await queryInterface.bulkInsert('categories', categories);
+        await queryInterface.bulkInsert('categories', categories, { ignoreDuplicates: true });
     },
 
     down: async (queryInterface) => {
