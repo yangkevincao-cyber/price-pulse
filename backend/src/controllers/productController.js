@@ -468,7 +468,9 @@ class ProductController {
 
             const order = [];
             if (sortBy === 'relevance') {
-                order.push([sequelize.literal(`similarity(name, '${q}')`), 'DESC']);
+                // Fallback: sort by search_count then demand_score (no pg_trgm needed)
+                order.push(['search_count', 'DESC']);
+                order.push(['demand_score', 'DESC']);
             } else if (sortBy === 'price_low') {
                 order.push(['price', 'ASC']);
             } else if (sortBy === 'price_high') {

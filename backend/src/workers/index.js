@@ -16,11 +16,11 @@ const initWorkers = async () => {
 
         // Initialize each worker
         await emailWorker.start();
-        await scrapingWorker.start();
-        await analyticsWorker.start();
+        //await scrapingWorker.start();
+        //await analyticsWorker.start();
         await notificationWorker.start();
-        await priceUpdateWorker.start();
-        await fraudDetectionWorker.start();
+        //await priceUpdateWorker.start();
+        //await fraudDetectionWorker.start();
 
         logger.info('All workers initialized successfully');
         return { success: true };

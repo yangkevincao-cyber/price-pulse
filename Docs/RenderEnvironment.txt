@@ -1,0 +1,12 @@
+NODE_ENV          = production
+PORT              = (auto-assigned by Render — don't set)
+DB_HOST           = <from Render PostgreSQL>
+DB_PORT           = 5432
+DB_NAME           = price_pulse
+DB_USER           = <from Render PostgreSQL>
+DB_PASSWORD       = <from Render PostgreSQL>
+REDIS_URL         = <from Render Key Value>
+JWT_SECRET        = 18d1620da22091ba8f72cec679b445b3f4a8cac36f9df45ece109b3216eb9736
+JWT_REFRESH_SECRET = a1d5c51ac3081e5f2e00bac0259e6ef81588ae9a4d87278ba06b15d6ac5d16d6
+FRONTEND_URL      = https://price-pulse-yc.netlify.app
+CORS_ORIGINS      = https://price-pulse-yc.netlify.app
