@@ -492,9 +492,9 @@ class ProductController {
 
             // Log search
             await sequelize.query(`
-                INSERT INTO search_queries (query_text, user_id, results_count, created_at)
-                VALUES ($1, $2, $3, NOW())
-            `, {
+    INSERT INTO search_queries (query_text, user_id, results_count, created_at, updated_at)
+    VALUES ($1, $2, $3, NOW(), NOW())
+`, {
                 bind: [q, req.user?.id || null, products.length],
             });
 
