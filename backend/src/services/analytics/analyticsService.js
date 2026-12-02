@@ -16,8 +16,8 @@ class AnalyticsService {
 
         // Store in database for long-term analytics
         await sequelize.query(`
-            INSERT INTO analytics_events (event_type, user_id, product_id, listing_id, data, created_at)
-            VALUES ($1, $2, $3, $4, $5, NOW())
+            INSERT INTO analytics_events (event_type, user_id, product_id, listing_id, data, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
         `, {
             bind: [type, userId, productId, listingId, JSON.stringify(data)],
         });

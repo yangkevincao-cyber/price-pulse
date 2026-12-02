@@ -39,8 +39,8 @@ class ExchangeMatchingService {
         for (const match of matches.rows) {
             await db.query(`
                 INSERT INTO exchange_matches 
-                (listing1_id, listing2_id, match_score, suggested_cash_adjustment)
-                VALUES ($1, $2, $3, $4)
+                (listing1_id, listing2_id, match_score, suggested_cash_adjustment, updated_at)
+                VALUES ($1, $2, $3, $4, NOW())
                 ON CONFLICT DO NOTHING
             `, [listingId, match.id, match.match_score, match.suggested_cash_adjustment]);
         }

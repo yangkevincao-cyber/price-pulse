@@ -90,8 +90,8 @@ class DemandAlertGeneratorJob {
         };
 
         await sequelize.query(`
-            INSERT INTO alert_stats (stats, generated_at)
-            VALUES ($1, NOW())
+            INSERT INTO alert_stats (stats, generated_at, updated_at)
+            VALUES ($1, NOW(), NOW())
         `, {
             bind: [JSON.stringify(stats)],
         });

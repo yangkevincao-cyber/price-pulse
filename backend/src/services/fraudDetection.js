@@ -319,8 +319,8 @@ class FraudDetectionService {
         await db.query(`
             INSERT INTO fraud_detection_logs (
                 transaction_id, user_id, risk_score, flags, 
-                recommendations, created_at
-            ) VALUES ($1, $2, $3, $4, $5, NOW())
+                recommendations, created_at, updated_at
+            ) VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
         `, [
             transaction.id, transaction.userId, result.riskScore,
             result.flags, result.recommendations

@@ -163,8 +163,8 @@ class AnalyticsWorker {
         // Store in historical table
         await sequelize.query(`
             INSERT INTO daily_analytics (
-                date, active_users, searches, transactions, volume, alerts_sent, created_at
-            ) VALUES ($1, $2, $3, $4, $5, $6, NOW())
+                date, active_users, searches, transactions, volume, alerts_sent, created_at, updated_at
+            ) VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
             ON CONFLICT (date) DO UPDATE
             SET 
                 active_users = $2,

@@ -223,8 +223,8 @@ class ExchangeMatchingService {
         await sequelize.query(`
             INSERT INTO exchange_matches (
                 listing1_id, listing2_id, match_score, 
-                suggested_cash_adjustment, status, created_at
-            ) VALUES ($1, $2, $3, $4, 'pending', NOW())
+                suggested_cash_adjustment, status, created_at, updated_at
+            ) VALUES ($1, $2, $3, $4, 'pending', NOW(), NOW())
             ON CONFLICT (listing1_id, listing2_id) DO UPDATE
             SET match_score = $3, suggested_cash_adjustment = $4, updated_at = NOW()
         `, {

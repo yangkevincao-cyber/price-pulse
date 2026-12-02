@@ -134,8 +134,9 @@ class MetricsAggregatorJob {
                 system_metrics,
                 business_metrics,
                 user_metrics,
-                transaction_metrics
-            ) VALUES (NOW(), $1, $2, $3, $4)
+                transaction_metrics,
+                updated_at
+            ) VALUES (NOW(), $1, $2, $3, $4, NOW())
         `, {
             bind: [
                 JSON.stringify(metrics.system),

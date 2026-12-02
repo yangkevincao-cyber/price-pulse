@@ -806,8 +806,8 @@ class RecommendationService {
         try {
             await sequelize.query(`
                 INSERT INTO recommendation_logs (
-                    user_id, product_id, source, action, score, created_at
-                ) VALUES ($1, $2, $3, $4, $5, NOW())
+                    user_id, product_id, source, action, score, created_at, updated_at
+                ) VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
             `, {
                 bind: [userId, productId, source, action, Math.random() * 0.5 + 0.5],
             });

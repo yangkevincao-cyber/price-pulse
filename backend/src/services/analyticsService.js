@@ -15,8 +15,8 @@ class AnalyticsService {
 
         // Store in ClickHouse or TimescaleDB for long-term analytics
         await db.query(`
-            INSERT INTO analytics_events (event_type, user_id, product_id, data, created_at)
-            VALUES ($1, $2, $3, $4, NOW())
+            INSERT INTO analytics_events (event_type, user_id, product_id, data, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, NOW(), NOW())
         `, [type, userId, productId, JSON.stringify(data)]);
 
         // Update real-time dashboard

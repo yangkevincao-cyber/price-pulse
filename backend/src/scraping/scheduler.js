@@ -29,8 +29,8 @@ class ScrapingScheduler {
                 // Store prices in database
                 for (const price of prices) {
                     await db.query(`
-                        INSERT INTO external_prices (product_id, source_id, price, product_url)
-                        SELECT $1, s.id, $2, $3
+                        INSERT INTO external_prices (product_id, source_id, price, product_url, updated_at)
+                        SELECT $1, s.id, $2, $3, NOW()
                         FROM external_sources s
                         WHERE s.source_name = $4
                         ON CONFLICT (product_id, source_id, scraped_at::date) 

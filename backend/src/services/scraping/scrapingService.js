@@ -326,8 +326,8 @@ class ScrapingService {
      */
     async logScrapingActivity(source, query, count, status, error = null) {
         await sequelize.query(`
-            INSERT INTO scraping_logs (source, query, count, status, error, created_at)
-            VALUES ($1, $2, $3, $4, $5, NOW())
+            INSERT INTO scraping_logs (source, query, count, status, error, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
         `, {
             bind: [source, query, count, status, error],
         });

@@ -191,8 +191,8 @@ class MetricsService {
                 INSERT INTO metrics_history (
                     timestamp, cpu_load, memory_usage, db_size, 
                     redis_memory, active_users, active_listings, 
-                    daily_transactions, daily_volume
-                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                    daily_transactions, daily_volume, updated_at
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW())
             `, {
                 bind: [
                     metrics.timestamp,

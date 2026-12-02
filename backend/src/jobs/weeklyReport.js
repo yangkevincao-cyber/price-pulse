@@ -114,8 +114,8 @@ class WeeklyReportJob {
      */
     async storeProductReport(productId, report) {
         await sequelize.query(`
-            INSERT INTO product_reports (product_id, report_data, created_at)
-            VALUES ($1, $2, NOW())
+            INSERT INTO product_reports (product_id, report_data, created_at, updated_at)
+            VALUES ($1, $2, NOW(), NOW())
         `, {
             bind: [productId, JSON.stringify(report)],
         });

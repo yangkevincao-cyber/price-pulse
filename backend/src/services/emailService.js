@@ -179,8 +179,8 @@ class EmailService {
 
         if (existing.rows.length === 0) {
             await db.query(`
-                INSERT INTO newsletter_subscribers (email, name, source, subscribed_at)
-                VALUES ($1, $2, $3, NOW())
+                INSERT INTO newsletter_subscribers (email, name, source, subscribed_at, updated_at)
+                VALUES ($1, $2, $3, NOW(, NOW()))
             `, [email, name, source]);
         }
 

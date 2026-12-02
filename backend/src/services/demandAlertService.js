@@ -72,8 +72,8 @@ class DemandAlertService {
                     seller_id, alert_type, product_id, product_name, 
                     category_name, demand_score, search_volume_7d,
                     search_volume_change_pct, avg_listing_price, 
-                    suggested_price, opportunity_score, message
-                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                    suggested_price, opportunity_score, message, updated_at
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, NOW())
                 RETURNING *
             `, [
                 subscriber.seller_id,
