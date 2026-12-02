@@ -507,10 +507,19 @@ class ProductController {
                 },
             });
         } catch (error) {
-            logger.error('Search products error:', error);
+            logger.error('Search products error:', {
+                message: error.message,
+                name: error.name,
+                sql: error.sql,
+                parent: error.parent?.message,
+                original: error.original?.message,
+                stack: error.stack,
+            });
             return res.status(500).json({
                 success: false,
                 error: 'Search failed',
+                // Temporarily expose the real error message in dev/prod to debug
+                detail: process.env.NODE_ENV !== 'production' ? error.message : undefined,
             });
         }
     }
