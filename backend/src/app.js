@@ -151,6 +151,24 @@ app.use((req, res) => {
 // ✅ Error handler (must be last)
 app.use(errorHandler);
 
+// backend/src/app.js (add this temporary diagnostic)
+const { sequelize } = require('./config/database');
+
+async function checkTrgm() {
+    try {
+        const [results] = await sequelize.query(`
+            SELECT n.nspname AS schema, e.extname 
+            FROM pg_extension e 
+            JOIN pg_namespace n ON n.oid = e.extnamespace 
+            WHERE e.extname = 'pg_trgm';
+        `);
+        console.log('🔍 pg_trgm schema:', results);
+    } catch (err) {
+        console.error('🔍 pg_trgm check failed:', err.message);
+    }
+}
+checkTrgm(); // Call this before startServer()
+
 // ✅ Start server
 async function startServer() {
     try {
